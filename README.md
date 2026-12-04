@@ -90,7 +90,9 @@ On GitHub, **Actions** runs `lint` and `typecheck` on pushes and pull requests t
 
 - `src/app/(public)/` — Public marketing pages
 - `src/app/api/contact/` — Contact form handler (saves to database, emails via Resend)
-- `src/app/admin/` — Private inbox for contact-form messages (`/admin`, Basic Auth via `src/middleware.ts`)
+- `src/app/admin/` — Private inbox for contact-form messages (`/admin`, Basic Auth via `src/proxy.ts`)
+- `src/lib/profile.ts` — CV content (experience, education, projects, skills, languages) shared by all pages
+- `src/components/` — Shared UI (header, section cards, icons, contact list)
 - `src/lib/db.ts` — Postgres access layer for stored messages
 
 ## License
