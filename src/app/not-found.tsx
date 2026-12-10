@@ -10,13 +10,14 @@ export default function NotFound() {
       <p className="mb-8 text-sm leading-relaxed text-[color:var(--text-secondary)]">
         The page you are looking for does not exist or has been moved.
       </p>
-      <Link
-        href="/"
-        className="inline-flex items-center justify-center rounded-full px-8 py-3 text-sm font-bold text-white no-underline shadow-[var(--shadow-glow)] transition-opacity hover:opacity-90"
-        style={{ background: "var(--gradient-hero)" }}
-      >
-        Back to home
-      </Link>
+      <div className="flex flex-wrap justify-center gap-3">
+        <Link href="/" className="btn btn-primary">
+          Back to home
+        </Link>
+        <Link href="/projects" className="btn btn-secondary">
+          See my projects
+        </Link>
+      </div>
     </div>
   );
 }
