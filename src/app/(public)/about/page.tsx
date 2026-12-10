@@ -32,7 +32,7 @@ const CERTIFICATIONS: Certification[] = [
     ),
     date: "Oct 2026",
     description:
-      "First course of the Machine Learning Specialization: linear and logistic regression, gradient descent, regularization, and classification.",
+      "First course of the Machine Learning Specialization: linear and logistic regression, gradient descent, regularisation and classification.",
     verifyUrl: "https://coursera.org/verify/Q2VYSO6M7Q6N",
     certificate: {
       href: "/certificates/supervised-ml-regression-classification.pdf",
@@ -114,9 +114,11 @@ export default function AboutPage() {
                 Università degli Studi di Messina, with a bachelor&apos;s degree in Business Information Technology.
               </p>
               <p>
-                I build machine learning models in Python, from data preparation and feature engineering to
-                evaluation and deployment. My projects cover computer vision, fraud detection on streaming data,
-                federated learning and applications built on large language models. Full write-ups are on the{" "}
+                I build machine learning models in Python and take them from raw data all the way to a working
+                result: cleaning the data, training and testing the model, and putting it to use. My projects
+                include catching card fraud as payments happen, recognising plant diseases from photos, training a
+                shared model without moving anyone&apos;s private data, and AI assistants that answer questions
+                from a company&apos;s own documents. Full write-ups are on the{" "}
                 <Link href="/projects" className="inline-link">
                   Projects page
                 </Link>
@@ -155,6 +157,9 @@ export default function AboutPage() {
 
           <div id="skills" style={{ scrollMarginTop: "90px" }}>
             <SectionCard title="Technical Skills" eyebrow="Toolkit">
+              <p style={{ fontSize: "0.88rem", color: "var(--text-secondary)", margin: "0 0 18px" }}>
+                The tools and methods I use day to day, grouped by area.
+              </p>
               <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
                 {SKILL_GROUPS.map((group) => (
                   <div key={group.label}>
@@ -172,7 +177,7 @@ export default function AboutPage() {
             </SectionCard>
           </div>
 
-          <SectionCard title="Professional &amp; Soft Skills" eyebrow="Ways of working">
+          <SectionCard title="Professional & Soft Skills" eyebrow="Ways of working">
             <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
               {[
                 { label: "Professional Skills", items: PROFESSIONAL_SKILLS },

@@ -199,8 +199,10 @@ export type Project = {
   tech: string[];
   tag: string;
   link?: string;
-  /** One-paragraph summary used on the home page. */
+  /** One-paragraph, plain-language summary used on the home page. */
   summary: string;
+  /** Headline result shown as a badge, e.g. { value: "82%", label: "test accuracy" }. */
+  metric?: { value: string; label: string };
   highlights: string[];
   featured?: boolean;
 };
@@ -212,7 +214,7 @@ export const PROJECTS: Project[] = [
     tag: "Research in progress",
     featured: true,
     summary:
-      "Building a model that learns how a healthy machine vibrates and raises a real-time alarm when a fault starts to appear. Supervised by Prof. Dario Bruneo.",
+      "A model that learns how a healthy machine vibrates and raises an alarm the moment a fault starts to appear, so problems can be fixed before the machine breaks down.",
     highlights: [
       "Building a spiking neural network that learns the normal vibration pattern of machine bearings.",
       "The model raises an alarm in real time when the vibration pattern changes in a way that signals a fault.",
@@ -221,12 +223,13 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "Federated Learning for Image Classification",
+    metric: { value: "82%", label: "test accuracy" },
     tech: ["Python", "PyTorch", "Flower", "pandas", "Matplotlib"],
     tag: "Federated Learning",
     link: "https://github.com/bahatipatrick87/Comparing_Federated_aggregation_strategies",
     featured: true,
     summary:
-      "Trained one image model across 8 simulated devices holding private data, reaching 82% test accuracy, and tested how two ways of combining their updates handle a corrupted device.",
+      "Trained one image-recognition model across 8 devices without their data ever leaving the device, and showed how to keep it accurate when one device sends bad updates.",
     highlights: [
       "Trained a residual CNN on CIFAR-10 across 8 simulated clients holding private, non-identical data, reaching 82% test accuracy.",
       "Compared standard averaging with a median-based method for combining the clients' updates.",
@@ -236,11 +239,12 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "Real-Time Credit Card Fraud Detection",
+    metric: { value: "<2s", label: "to flag a payment" },
     tech: ["PySpark", "Kafka", "Hadoop", "Docker", "Streamlit", "Plotly"],
     tag: "Big Data & ML",
     featured: true,
     summary:
-      "Streaming and batch pipeline that scores more than 280,000 transactions with under 2 seconds of latency and shows fraud alerts on a live dashboard.",
+      "A system that checks card payments as they happen and flags likely fraud in under 2 seconds, with a live dashboard. Tested on more than 280,000 transactions.",
     highlights: [
       "Processed more than 280,000 transactions with Spark Structured Streaming and Kafka at under 2 seconds of latency, with batch analytics on Hadoop.",
       "Trained Random Forest and Logistic Regression classifiers in Spark MLlib on imbalanced data, focusing on catching fraudulent transactions.",
@@ -248,11 +252,29 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    name: "Hybrid Parallel Image Processing Pipeline",
+    metric: { value: "3.17×", label: "faster on 8 processes" },
+    tech: ["Python", "C++", "MPI", "OpenCL", "OpenMP", "NumPy", "pytest"],
+    tag: "High-Performance Computing",
+    link: "https://github.com/bahatipatrick87/HpcFinalProject",
+    featured: true,
+    summary:
+      "Processes 54,597 satellite images by sharing the work between several computers, the graphics card and many processor cores, reaching more than 10,000 images per second.",
+    highlights: [
+      "Each image goes through four steps: loading, frequency analysis (2-D FFT), filtering and feature extraction.",
+      "Splits the dataset across processes with MPI, runs the FFT and filtering on the GPU with custom OpenCL code, and extracts features with multi-threaded C++ (OpenMP).",
+      "Inside each process, loading, GPU work and CPU work overlap, which makes the pipeline up to 3.5 times faster than running the steps one after another.",
+      "Reached a 3.17 times speedup on 8 processes; the GPU FFT is about 4.5 times faster than NumPy.",
+      "Results match the sequential version to within one millionth, checked by 27 automated tests. High Performance Computing course project, Università degli Studi di Messina, 2026.",
+    ],
+  },
+  {
     name: "Plant Disease Detection",
+    metric: { value: "~91%", label: "test accuracy" },
     tech: ["TensorFlow", "Keras", "Python"],
     tag: "Deep Learning",
     featured: true,
-    summary: "CNN that classifies 38 plant diseases from more than 70,000 leaf images with about 91% test accuracy.",
+    summary: "An image model that recognises 38 plant diseases from a photo of a leaf, trained on more than 70,000 images.",
     highlights: [
       "Trained a CNN to classify 38 plant diseases from more than 70,000 images.",
       "Reduced overfitting with data augmentation, dropout, batch normalisation and early stopping.",
@@ -261,12 +283,13 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "AI Customer Support Assistant",
+    metric: { value: "RAG", label: "knowledge-base answers" },
     tech: ["n8n", "OpenAI", "Supabase", "Airtable", "Zendesk"],
     tag: "Generative AI",
     link: "https://github.com/bahatipatrick87/n8n-workflows",
     featured: true,
     summary:
-      "Support assistant that answers questions from a knowledge base, classifies tickets and hands complex cases to a human agent.",
+      "An AI assistant that answers customer questions from a company's own documents, sorts support tickets and passes difficult cases to a person.",
     highlights: [
       "Built a support assistant that answers questions from a knowledge base using retrieval-augmented generation.",
       "Classifies incoming tickets, logs them in Airtable and escalates complex cases to Zendesk.",
@@ -274,11 +297,13 @@ export const PROJECTS: Project[] = [
   },
   {
     name: "Big Data Analytics on FDA Adverse-Event Reports",
+    featured: true,
+    metric: { value: "149,945", label: "reports loaded" },
     tech: ["Hadoop", "HBase", "Docker", "Python"],
     tag: "Big Data",
     link: "https://github.com/bahatipatrick87/hbase_project_big_data",
     summary:
-      "Multi-node Hadoop and HBase cluster in Docker with a Python pipeline that loaded 149,945 adverse-event reports.",
+      "A big-data system that stores and searches almost 150,000 US FDA reports of health problems linked to foods, supplements and cosmetics.",
     highlights: [
       "Set up a multi-node Hadoop and HBase cluster in Docker to store and query real FDA adverse-event data.",
       "Wrote a Python ETL pipeline that loaded 149,945 reports and 233,821 product records.",
@@ -341,4 +366,57 @@ export const PROJECTS: Project[] = [
       "Implemented frequency-domain transformations and image manipulation algorithms.",
     ],
   },
+];
+
+/** Broad topics used by the projects-page filter, keyed by project tag. */
+export const PROJECT_TOPICS: Record<string, string> = {
+  "Research in progress": "Research",
+  Neuroscience: "Research",
+  "Federated Learning": "Machine Learning",
+  "Deep Learning": "Machine Learning",
+  "Computer Vision": "Machine Learning",
+  "Big Data & ML": "Big Data",
+  "Big Data": "Big Data",
+  "High-Performance Computing": "Big Data",
+  "Generative AI": "Generative AI",
+  Analytics: "Analytics & Web",
+  "Web Development": "Analytics & Web",
+};
+
+/** Plain-language areas of work shown on the home page. */
+export const FOCUS_AREAS: { title: string; desc: string }[] = [
+  {
+    title: "Machine learning",
+    desc: "Building models that learn from past data to make predictions, such as spotting fraud or classifying images.",
+  },
+  {
+    title: "Deep learning and computer vision",
+    desc: "Teaching computers to recognise what is in an image, from plant diseases to everyday objects.",
+  },
+  {
+    title: "Generative AI",
+    desc: "Assistants that answer questions from a company's own documents and automate repetitive work.",
+  },
+  {
+    title: "Big and real-time data",
+    desc: "Pipelines that handle millions of records and react to new data within seconds.",
+  },
+  {
+    title: "Data analysis and dashboards",
+    desc: "Cleaning data, finding what matters in it and presenting it in clear reports and dashboards.",
+  },
+  {
+    title: "Brain-inspired AI",
+    desc: "Spiking neural networks: energy-efficient models that work more like the brain, used in my thesis.",
+  },
+];
+
+/** Dated milestones for the "Recent updates" timeline. Newest first. */
+export const UPDATES: { date: string; text: string }[] = [
+  { date: "Now", text: "Writing my M.Sc. thesis on detecting machine faults from vibration data with spiking neural networks." },
+  { date: "Oct 2026", text: "Completed Supervised Machine Learning: Regression and Classification (DeepLearning.AI and Stanford Online)." },
+  { date: "Sep 2026", text: "Completed the AI and Business Automation programme (ReadyForIT, Fondazione Italiana Accenture)." },
+  { date: "2026", text: "Built a parallel image-processing pipeline that handles more than 10,000 satellite images per second." },
+  { date: "Jun 2026", text: "Finished my research internship in computational neuroscience at the Brian Lab, University of Messina." },
+  { date: "Sep 2024", text: "Started the M.Sc. in Data Science at the Università degli Studi di Messina." },
 ];

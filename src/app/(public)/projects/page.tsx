@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { PROJECTS } from "@/lib/profile";
 import { PageHero } from "@/components/section-card";
-import { GitHubIcon } from "@/components/icons";
+import { ProjectFilter } from "@/components/project-filter";
 
 export const metadata: Metadata = {
   title: "Projects",
   description:
-    "Projects by Patrick Bahati in federated learning, computational neuroscience, big data engineering, deep learning, AI automation, and web development.",
+    "Data science projects by Patrick Bahati: fraud detection, image recognition, federated learning, AI assistants, big data pipelines and brain-inspired AI.",
   alternates: { canonical: "/projects" },
 };
 
@@ -16,38 +16,10 @@ export default function ProjectsPage() {
       <PageHero
         eyebrow="Portfolio"
         title="Projects"
-        subtitle="Selected work in federated learning, computational neuroscience, big data, deep learning, AI automation, and analytics."
+        subtitle="What I built, what it does and the results it reached. Filter by topic, and open the code on GitHub where available."
       />
-
-      <div className="projects-grid animate-fade-up delay-100">
-        {PROJECTS.map((proj) => (
-          <article key={proj.name} className="card" style={{ display: "flex", flexDirection: "column" }}>
-            <div style={{ marginBottom: "12px" }}>
-              <span className="tag">{proj.tag}</span>
-              <h2 style={{ fontSize: "1.1rem", fontWeight: 700, margin: 0, color: "var(--text-main)" }}>{proj.name}</h2>
-            </div>
-
-            <div className="tag-row" style={{ marginBottom: "16px" }}>
-              {proj.tech.map((t) => (
-                <span key={t} className="skill-tag">
-                  {t}
-                </span>
-              ))}
-            </div>
-
-            <ul className="bullet-list" style={{ flex: 1 }}>
-              {proj.highlights.map((h) => (
-                <li key={h}>{h}</li>
-              ))}
-            </ul>
-
-            {proj.link && (
-              <a href={proj.link} target="_blank" rel="noopener noreferrer" className="text-link" style={{ marginTop: "18px" }}>
-                <GitHubIcon size={14} /> View on GitHub
-              </a>
-            )}
-          </article>
-        ))}
+      <div className="animate-fade-up delay-100">
+        <ProjectFilter projects={PROJECTS} />
       </div>
     </div>
   );

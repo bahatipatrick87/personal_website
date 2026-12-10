@@ -79,3 +79,34 @@ export function TimelineRow({
     </div>
   );
 }
+
+/** Heading for a page section, with an optional "see more" link on the right. */
+export function SectionHeading({
+  id,
+  eyebrow,
+  title,
+  action,
+  inCard,
+}: {
+  id?: string;
+  eyebrow?: string;
+  title: string;
+  action?: { href: string; label: string };
+  inCard?: boolean;
+}) {
+  return (
+    <div className={`section-heading${inCard ? " in-card" : ""}`}>
+      <div>
+        {eyebrow && <p className="eyebrow" style={{ marginBottom: "6px" }}>{eyebrow}</p>}
+        <h2 id={id} className={inCard ? "section-card-title" : "section-title"}>
+          {title}
+        </h2>
+      </div>
+      {action && (
+        <Link href={action.href} className="see-more-link">
+          {action.label} <span aria-hidden="true">→</span>
+        </Link>
+      )}
+    </div>
+  );
+}
