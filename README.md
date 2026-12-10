@@ -65,6 +65,18 @@ saved to the database regardless of whether email is configured or succeeds.
 2. Create an API key at **API Keys** → copy it into `RESEND_API_KEY`.
 3. To send from your own domain later, verify it in Resend and update `CONTACT_FROM_EMAIL`.
 
+## Phone alerts (optional, via Telegram)
+
+Every message can also arrive as an instant Telegram notification on your phone (free):
+
+1. In Telegram, open **@BotFather**, send `/newbot`, and copy the **token**.
+2. Send any message to your new bot, then visit
+   `https://api.telegram.org/bot<TOKEN>/getUpdates` and copy the number in `"chat":{"id": ...}`.
+3. In Vercel (**Settings → Environment Variables**) add `TELEGRAM_BOT_TOKEN` and
+   `TELEGRAM_CHAT_ID`, then redeploy.
+
+Telegram is additive, like email: messages are always saved to the database as well.
+
 ## Scripts
 
 ```bash

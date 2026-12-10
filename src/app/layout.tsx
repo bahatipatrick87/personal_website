@@ -38,7 +38,6 @@ export const metadata: Metadata = {
     type: "profile",
     locale: "en_US",
     siteName: "Patrick Bahati",
-    images: [{ url: PROFILE.photo, width: 1024, height: 768, alt: "Patrick Bahati" }],
   },
   robots: {
     index: true,
@@ -49,7 +48,6 @@ export const metadata: Metadata = {
     title: "Patrick Bahati | Data Scientist, Machine Learning & AI",
     description:
       "Portfolio and academic profile of Patrick Bahati, Data Scientist.",
-    images: [PROFILE.photo],
   },
 };
 
