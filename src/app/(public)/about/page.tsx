@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { EDUCATION, SKILL_GROUPS } from "@/lib/profile";
+import { EDUCATION, PROFESSIONAL_SKILLS, SKILL_GROUPS, SOFT_SKILLS } from "@/lib/profile";
 import { PageHero, SectionCard } from "@/components/section-card";
 import { LanguagesCard } from "@/components/languages-card";
 import { ExternalIcon } from "@/components/icons";
@@ -9,7 +9,7 @@ import { ExternalIcon } from "@/components/icons";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Background, education, certifications, and technical skills of Patrick Bahati, Data Scientist with experience in machine learning, AI automation, SAP ABAP Cloud, and computational neuroscience.",
+    "Background, education, certifications and skills of Patrick Bahati, Data Scientist working in machine learning, deep learning, generative AI and spiking neural networks.",
   alternates: { canonical: "/about" },
 };
 
@@ -50,8 +50,8 @@ const CERTIFICATIONS: Certification[] = [
     date: "Sep 2026",
     description: (
       <>
-        Built AI-powered business automation workflows with n8n, OpenAI, Google Gemini, REST APIs, and Google
-        Workspace, applying prompt engineering, RAG pipelines, AI agents, and multi-agent workflow design. See the
+        Built AI-powered business workflows with n8n, OpenAI, Google Gemini, REST APIs and Google Workspace,
+        using prompt engineering, retrieval-augmented generation and AI agents. See the
         AI Customer Support and Multi-Agent Marketing projects on the{" "}
         <Link href="/projects" className="inline-link">
           Projects page
@@ -70,7 +70,7 @@ const CERTIFICATIONS: Certification[] = [
     issuer: "Training & Practical Projects",
     date: "2026",
     description:
-      "Modern SAP development with ABAP Cloud, SAP BTP, CDS Views, RAP, and OData V4. Built sample ABAP applications, semantic CDS Views, and a RAP Business Object exposed through OData V4 service bindings, following Clean Core principles on the SAP BTP ABAP Environment (Steampunk).",
+      "Practical training in enterprise data modelling and building cloud-based business applications and data services.",
   },
   {
     title: "Next.js App Router Fundamentals",
@@ -102,7 +102,7 @@ export default function AboutPage() {
       <PageHero
         eyebrow="Background"
         title="About Me"
-        subtitle="Data becomes valuable when it turns into decisions — from spiking neurons to real-world business problems."
+        subtitle="Data becomes valuable when it helps people make better decisions."
       />
 
       <div className="layout-about animate-fade-up delay-100">
@@ -110,40 +110,32 @@ export default function AboutPage() {
           <SectionCard title="Profile" eyebrow="Summary">
             <div className="prose-block">
               <p>
-                I am Patrick Bahati, a <strong>Data Scientist and AI Automation Developer</strong> with a background
-                in Business Information Technology, currently completing a{" "}
-                <strong>Master&apos;s Degree in Data Science</strong> at the Università degli Studi di Messina.
+                I am a <strong>Data Scientist</strong> completing an <strong>M.Sc. in Data Science</strong> at the
+                Università degli Studi di Messina, with a bachelor&apos;s degree in Business Information Technology.
               </p>
               <p>
-                My experience covers <strong>machine learning, deep learning, federated learning, big data
-                engineering, and software development</strong>. I have built real-time data pipelines, computer
-                vision models, and AI-powered automation, and I enjoy explaining complex results simply to technical
-                and non-technical audiences. The{" "}
+                I build machine learning models in Python, from data preparation and feature engineering to
+                evaluation and deployment. My projects cover computer vision, fraud detection on streaming data,
+                federated learning and applications built on large language models. Full write-ups are on the{" "}
                 <Link href="/projects" className="inline-link">
                   Projects page
-                </Link>{" "}
-                has full write-ups, including a federated learning study comparing FedAvg and FedMedian on non-IID
-                CIFAR-10.
+                </Link>
+                .
               </p>
               <p>
-                I have practical training in <strong>AI &amp; Business Automation</strong> (n8n, RAG, AI agents,
-                multi-agent workflows) and in <strong>SAP ABAP Cloud</strong> (SAP BTP, CDS Views, RAP, OData V4,
-                Clean Core), reflecting my interest in where data, enterprise systems, and business needs meet.
-              </p>
-              <p>
-                Most recently I was a <strong>Computational Neuroscience Research Intern</strong> at the Brian Lab,
-                working on spiking neural networks, Leaky Integrate-and-Fire models, STDP, and Reward-Modulated STDP
-                with Python and Brian2.
+                My thesis, supervised by Prof. Dario Bruneo, uses <strong>spiking neural networks</strong> to detect
+                faults in industrial machines from vibration data in real time. It builds on my research internship
+                at the Brian Lab, where I built spiking neural network models with Python and Brian2.
               </p>
               <p>
                 Before moving into data science, I worked in Uganda as a business coach with{" "}
-                <strong>AVSI Foundation</strong>, a research assistant with <strong>Save the Children</strong>, and
-                a data clerk with <strong>Windle International Uganda</strong>, which strengthened my communication,
-                teamwork, and problem-solving.
+                <strong>AVSI Foundation</strong>, a research assistant with <strong>Save the Children</strong> and a
+                data clerk with <strong>Windle International Uganda</strong>. That work taught me to explain results
+                clearly to people without a technical background.
               </p>
               <p>
-                I am looking for roles where I can apply these skills to real-world problems in data, AI, automation,
-                and enterprise technology.
+                I am looking for data science and machine learning roles where I can apply these skills to real
+                problems.
               </p>
             </div>
           </SectionCard>
@@ -179,6 +171,26 @@ export default function AboutPage() {
               </div>
             </SectionCard>
           </div>
+
+          <SectionCard title="Professional &amp; Soft Skills" eyebrow="Ways of working">
+            <div style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
+              {[
+                { label: "Professional Skills", items: PROFESSIONAL_SKILLS },
+                { label: "Soft Skills", items: SOFT_SKILLS },
+              ].map((group) => (
+                <div key={group.label}>
+                  <h3 className="skill-group-label">{group.label}</h3>
+                  <div className="tag-row">
+                    {group.items.map((i) => (
+                      <span key={i} className="skill-tag">
+                        {i}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </SectionCard>
         </div>
 
         <div className="col-stack">

@@ -10,10 +10,10 @@ import { DownloadIcon, GitHubIcon, LinkedInIcon, MailIcon } from "@/components/i
 
 export const metadata: Metadata = {
   title: {
-    absolute: "Patrick Bahati | Data Scientist, AI Automation & SAP ABAP",
+    absolute: "Patrick Bahati | Data Scientist, Machine Learning & AI",
   },
   description:
-    "Patrick Bahati is a Data Scientist in Messina, Italy, working in machine learning, federated learning, big data engineering, AI business automation, SAP ABAP Cloud development, and computational neuroscience.",
+    "Patrick Bahati is a Data Scientist in Messina, Italy, working in machine learning, deep learning, generative AI, big data and spiking neural networks.",
   alternates: { canonical: "/" },
 };
 
@@ -76,22 +76,20 @@ function HeroSection() {
 
         <div className="hero-bio animate-fade-up delay-300">
           <p>
-            I&apos;m a <strong>Data Scientist</strong> completing a{" "}
-            <strong>Master&apos;s Degree in Data Science</strong> at the Università degli Studi di Messina. I
-            recently completed a research internship in <strong>computational neuroscience</strong> at the Brian
-            Lab, building spiking neural networks with Brian2.
+            I&apos;m a <strong>Data Scientist</strong> completing an <strong>M.Sc. in Data Science</strong> at
+            the Università degli Studi di Messina. My thesis uses <strong>spiking neural networks</strong> to
+            detect faults in industrial machines from vibration data, in real time.
           </p>
           <p>
-            My work spans <strong>machine learning, deep learning, federated learning, and big data
-            engineering</strong>, with projects in real-time data processing, computer vision, and AI-powered
-            automation. I have also completed practical training in <strong>AI &amp; business automation</strong>{" "}
-            (n8n, OpenAI, RAG) and <strong>SAP ABAP Cloud development</strong> (SAP BTP, CDS, RAP, OData V4,
-            Clean Core).
+            I build machine learning models in Python, from data preparation to evaluation and deployment. My
+            projects cover <strong>computer vision, fraud detection on streaming data, federated learning</strong>{" "}
+            and <strong>applications built on large language models</strong>, such as a support assistant that
+            answers questions from a knowledge base.
           </p>
           <p>
-            Earlier roles in Uganda with <strong>AVSI Foundation</strong>, <strong>Save the Children</strong>,
-            and <strong>Windle International Uganda</strong> taught me to communicate clearly with technical and
-            non-technical stakeholders alike.
+            Earlier roles in Uganda with <strong>AVSI Foundation</strong>, <strong>Save the Children</strong>{" "}
+            and <strong>Windle International Uganda</strong> taught me to explain data clearly to people without a
+            technical background.
           </p>
         </div>
 
@@ -113,8 +111,8 @@ function HeroSection() {
         <ul className="hero-chips animate-fade-up delay-500">
           {[
             { label: "Location", value: PROFILE.location },
-            { label: "Focus", value: "Machine Learning, Big Data & AI Automation" },
-            { label: "Degree", value: "MSc Data Science (2024 – Present)" },
+            { label: "Focus", value: "Machine Learning, Deep Learning & Generative AI" },
+            { label: "Degree", value: "M.Sc. Data Science (2024 – Present)" },
           ].map((chip) => (
             <li key={chip.label} className="chip">
               <span style={{ fontWeight: 600, color: "var(--accent)" }}>{chip.label}</span>
@@ -206,9 +204,9 @@ function QuickInfo() {
   const rows = [
     { label: "Location", value: "Messina, Sicily, Italy" },
     { label: "Nationality", value: PROFILE.nationality },
-    { label: "Studies", value: "MSc Data Science" },
+    { label: "Studies", value: "M.Sc. Data Science" },
     { label: "University", value: "Università degli Studi di Messina" },
-    { label: "Previous", value: "BSc BIT, CGPA 4.45 / 5.00" },
+    { label: "Previous", value: "B.Sc. Business IT, CGPA 4.45 / 5.00" },
     { label: "Availability", value: "Open to opportunities" },
   ];
 
@@ -253,8 +251,7 @@ function QuickContact() {
   return (
     <SectionCard title="Get in Touch" eyebrow="Contact">
       <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)", marginBottom: "16px", lineHeight: 1.65 }}>
-        Open to data science, AI research, computational neuroscience, and data engineering opportunities
-        worldwide.
+        Open to data science, machine learning and AI roles in Italy, across Europe and remotely.
       </p>
       <ContactList />
     </SectionCard>

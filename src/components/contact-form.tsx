@@ -209,7 +209,7 @@ export function ContactForm() {
             textAlign: "center" as const,
           }}
         >
-          ✓ Message sent — thank you! I&apos;ll get back to you soon.
+          ✓ Message sent. Thank you, I&apos;ll get back to you soon.
         </p>
       )}
       {status === "error" && (

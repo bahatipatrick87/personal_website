@@ -22,18 +22,18 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   metadataBase: getMetadataBase(),
   title: {
-    default: "Patrick Bahati | Data Scientist, AI Automation & SAP ABAP",
+    default: "Patrick Bahati | Data Scientist, Machine Learning & AI",
     template: "%s | Patrick Bahati",
   },
   description:
-    "Patrick Bahati is a Data Scientist in Messina, Italy, working in machine learning, federated learning, big data engineering, AI business automation, SAP ABAP Cloud development, and computational neuroscience.",
+    "Patrick Bahati is a Data Scientist in Messina, Italy, working in machine learning, deep learning, generative AI, big data and spiking neural networks.",
   applicationName: "Patrick Bahati",
   authors: [{ name: "Patrick Bahati", url: SOCIAL.linkedin }],
   creator: "Patrick Bahati",
   openGraph: {
-    title: "Patrick Bahati | Data Scientist, AI Automation & SAP ABAP",
+    title: "Patrick Bahati | Data Scientist, Machine Learning & AI",
     description:
-      "Data Scientist with hands-on experience in machine learning, deep learning, big data engineering, AI business automation, and SAP ABAP Cloud development.",
+      "Data Scientist working in machine learning, deep learning, generative AI and big data.",
     type: "profile",
     locale: "en_US",
     siteName: "Patrick Bahati",
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Patrick Bahati | Data Scientist, AI Automation & SAP ABAP",
+    title: "Patrick Bahati | Data Scientist, Machine Learning & AI",
     description:
       "Portfolio and academic profile of Patrick Bahati, Data Scientist.",
     images: [PROFILE.photo],
@@ -87,11 +87,12 @@ export default function RootLayout({
     knowsAbout: [
       "Data Science",
       "Machine Learning",
+      "Deep Learning",
+      "Generative AI",
       "Federated Learning",
-      "Big Data Engineering",
-      "AI Business Automation",
-      "SAP ABAP Cloud Development",
-      "Computational Neuroscience",
+      "Big Data",
+      "Anomaly Detection",
+      "Spiking Neural Networks",
     ],
     sameAs: [SOCIAL.linkedin, SOCIAL.github],
   };

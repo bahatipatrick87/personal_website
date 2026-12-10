@@ -5,7 +5,7 @@
 
 export const PROFILE = {
   name: "Patrick Bahati",
-  headline: "Data Scientist · AI & Automation · SAP ABAP",
+  headline: "Data Scientist · Machine Learning · Deep Learning · Generative AI",
   shortTitle: "Data Scientist",
   email: "bahatipatrick87@gmail.com",
   phone: { display: "+39 392 547 3237", href: "tel:+393925473237" },
@@ -25,29 +25,24 @@ export type Experience = {
 
 export const EXPERIENCE: Experience[] = [
   {
-    role: "Computational Neuroscience Research Intern",
-    org: "Università degli Studi di Messina — Brian Lab",
+    role: "Research Intern, Computational Neuroscience",
+    org: "Brian Lab, Università degli Studi di Messina",
     location: "Messina, Italy",
     period: "Mar 2026 – Jun 2026",
     highlights: [
-      "Implemented biologically inspired Spiking Neural Networks (SNNs) using the Brian2 simulator.",
-      "Developed and simulated Leaky Integrate-and-Fire (LIF) and conductance-based neuron models.",
-      "Designed Spike-Timing-Dependent Plasticity (STDP) and Reward-Modulated STDP (R-STDP) learning systems.",
-      "Investigated excitatory/inhibitory synaptic dynamics and eligibility trace mechanisms.",
-      "Visualized membrane voltage, synaptic conductance, and adaptive weight changes, including LTP and LTD.",
-      "Built end-to-end experimental SNN simulation pipelines for computational neuroscience research.",
+      "Built spiking neural network models in Python with the Brian2 simulator.",
+      "Implemented and tested learning rules in which connection strengths change according to the timing of neural activity and a reward signal.",
+      "Created reproducible simulation pipelines and visualisations of network activity and learning to support the lab's research.",
     ],
   },
   {
     role: "Business Coach",
     org: "AVSI Foundation",
-    location: "Nakivale, Isingiro District, Uganda",
+    location: "Nakivale, Uganda",
     period: "Oct 2023 – Oct 2024",
     highlights: [
-      "Mentored micro and large enterprises using data-informed business growth strategies.",
-      "Conducted market and performance analysis to support sustainable, scalable business models.",
-      "Collaborated with private-sector employers to strengthen job placement and employability outcomes.",
-      "Collected, analyzed, and reported labor market data to support workforce development programs.",
+      "Advised small and large businesses on growth plans using market research and their own sales and performance data.",
+      "Worked with private employers to place job seekers and reported labour-market data for workforce development programmes.",
     ],
   },
   {
@@ -56,8 +51,8 @@ export const EXPERIENCE: Experience[] = [
     location: "Nakivale Refugee Settlement, Uganda",
     period: "Aug 2023",
     highlights: [
-      "Conducted digital data collection using structured surveys while ensuring respondent confidentiality.",
-      "Compiled analytical summaries to support evidence-based humanitarian interventions.",
+      "Collected survey data digitally while protecting the confidentiality of respondents.",
+      "Prepared short analytical summaries to support humanitarian programme decisions.",
     ],
   },
   {
@@ -66,30 +61,27 @@ export const EXPERIENCE: Experience[] = [
     location: "Uganda",
     period: "Jun 2022 – Sep 2022",
     highlights: [
-      "Cleaned, processed, and analyzed datasets to support data-driven business decisions.",
-      "Developed dashboards and automated reporting solutions using Python and BI tools.",
-      "Supported system performance monitoring and optimization through real-time data analysis.",
+      "Cleaned and analysed business data and built dashboards and automated reports with Python and BI tools.",
+      "Monitored system performance with near real-time data to identify areas for improvement.",
     ],
   },
   {
-    role: "Data Clerk & Research Assistant",
+    role: "Data Clerk and Research Assistant",
     org: "Windle International Uganda",
     location: "Uganda",
     period: "2021 – 2022",
     highlights: [
-      "Managed large-scale field data collection, validation, cleaning, and database maintenance.",
-      "Performed quantitative and qualitative analysis for education-focused research initiatives.",
-      "Ensured data accuracy, integrity, and compliance with ethical research standards.",
+      "Collected, validated and maintained large field datasets for education research programmes.",
+      "Carried out quantitative and qualitative analysis and checked data quality and research compliance.",
     ],
   },
   {
     role: "Community Facilitator",
-    org: "DRDIP",
+    org: "Development Response to Displacement Impacts Project",
     location: "Isingiro District, Uganda",
     period: "2019 – 2020",
     highlights: [
-      "Facilitated communication between development stakeholders and local communities.",
-      "Delivered capacity-building programs and monitored project outcomes using structured data.",
+      "Led community engagement and capacity-building programmes and tracked programme outcomes for stakeholders.",
     ],
   },
 ];
@@ -104,13 +96,14 @@ export type Education = {
 
 export const EDUCATION: Education[] = [
   {
-    degree: "Master's Degree in Data Science",
+    degree: "M.Sc. in Data Science",
     school: "Università degli Studi di Messina",
     location: "Messina, Italy",
     period: "2024 – Present",
+    note: "Thesis (in progress): Anomaly Detection in Bearing Vibration Signals Using Spiking Neural Networks. Supervisor: Prof. Dario Bruneo",
   },
   {
-    degree: "Bachelor's Degree in Business Information Technology",
+    degree: "B.Sc. in Business Information Technology",
     school: "Nkumba University",
     location: "Entebbe, Uganda",
     period: "2020 – 2023",
@@ -118,76 +111,87 @@ export const EDUCATION: Education[] = [
   },
 ];
 
-/** CEFR levels, matching the Europass CV. */
+/** CEFR levels, matching the CV. */
 export const LANGUAGES: { name: string; level: string; pct: number }[] = [
   { name: "Kinyarwanda", level: "Native", pct: 100 },
+  { name: "Luganda", level: "C2 · Proficient", pct: 95 },
   { name: "English", level: "C1 · Proficient", pct: 90 },
-  { name: "Luganda", level: "C1 · Proficient", pct: 90 },
-  { name: "Swahili", level: "B1 · Independent", pct: 60 },
-  { name: "Italian", level: "B1 · Independent", pct: 60 },
+  { name: "Swahili", level: "C1 · Proficient", pct: 90 },
+  { name: "Italian", level: "A2 · Elementary", pct: 35 },
 ];
 
 export const SKILL_GROUPS: { label: string; items: string[] }[] = [
-  { label: "Programming", items: ["Python", "SQL", "Java", "JavaScript", "HTML/CSS"] },
-  {
-    label: "SAP Development",
-    items: ["SAP ABAP Cloud", "SAP BTP", "CDS Views", "RAP", "OData V4", "Clean Core", "Fiori concepts"],
-  },
+  { label: "Programming", items: ["Python", "SQL", "Java", "JavaScript"] },
   {
     label: "Machine Learning",
     items: [
-      "Supervised Learning",
       "Scikit-learn",
-      "TensorFlow",
-      "Keras",
-      "PyTorch",
-      "Spiking Neural Networks (Brian2)",
-      "STDP",
-      "R-STDP",
+      "Regression",
+      "Classification",
+      "Ensemble methods",
+      "Anomaly detection",
+      "Feature engineering",
+      "Model evaluation",
     ],
   },
   {
-    label: "Federated Learning",
-    items: ["Flower", "Non-IID partitioning", "FedAvg", "FedMedian", "Byzantine fault tolerance"],
+    label: "Deep Learning",
+    items: [
+      "PyTorch",
+      "TensorFlow",
+      "Keras",
+      "CNNs",
+      "Computer vision (OpenCV)",
+      "Federated learning (Flower)",
+      "Spiking neural networks (Brian2)",
+    ],
   },
   {
-    label: "Scientific Computing",
-    items: ["NumPy", "Pandas", "SciPy", "Simulation Modeling", "Feature Engineering"],
+    label: "Generative AI",
+    items: ["LLM applications", "RAG", "AI agents", "Prompt engineering", "Vector databases", "OpenAI and Gemini APIs"],
+  },
+  {
+    label: "Data Analysis",
+    items: ["NumPy", "pandas", "SciPy", "Statistics", "Time-series and signal processing", "Experimental design"],
   },
   {
     label: "Big Data",
-    items: ["PySpark", "Spark SQL", "Kafka", "Hadoop (HDFS, MapReduce)", "HBase", "Hive"],
+    items: ["Apache Spark (PySpark, Spark SQL, Structured Streaming)", "Kafka", "Hadoop", "HBase", "Hive"],
   },
-  { label: "Databases", items: ["MySQL", "PostgreSQL", "MongoDB", "SQL Server", "Oracle"] },
+  { label: "Databases", items: ["PostgreSQL", "MySQL", "SQL Server", "Oracle", "MongoDB"] },
   {
-    label: "Data Visualization",
-    items: ["Matplotlib", "Seaborn", "Plotly", "Streamlit", "Power BI", "Tableau", "Excel"],
+    label: "Visualisation",
+    items: ["Power BI", "Tableau", "Matplotlib", "Seaborn", "Plotly", "Streamlit", "Excel"],
   },
-  { label: "Computer Vision", items: ["OpenCV", "CNNs for Image Classification"] },
-  {
-    label: "AI & Automation",
-    items: ["n8n", "OpenAI", "Gemini", "RAG", "AI Agents", "Multi-Agent Workflows", "Prompt Engineering", "REST APIs"],
-  },
-  {
-    label: "Web & Backend",
-    items: ["React", "Angular", "Node.js", "Next.js", "Spring Boot", "ASP.NET Core", "Django"],
-  },
-  { label: "DevOps & Tools", items: ["Docker", "Docker Compose", "Kubernetes", "Git", "GitHub"] },
-  {
-    label: "Research Methods",
-    items: ["Data Preprocessing", "Statistical Analysis", "Academic Writing", "Experimental Design"],
-  },
+  { label: "Tools", items: ["Git", "GitHub", "Docker", "Kubernetes", "REST APIs", "n8n"] },
+  { label: "Web Development", items: ["React", "Next.js", "Node.js", "HTML/CSS"] },
+];
+
+export const PROFESSIONAL_SKILLS: string[] = [
+  "Data analysis and reporting",
+  "Research and experimentation",
+  "Data quality and GDPR compliance",
+  "Stakeholder communication",
+  "Workflow automation",
+];
+
+export const SOFT_SKILLS: string[] = [
+  "Clear communication",
+  "Problem solving",
+  "Teamwork in multicultural teams",
+  "Mentoring and coaching",
+  "Adaptability",
+  "Time management",
 ];
 
 /** Shorter skill overview for the home page. */
 export const TOP_SKILLS: { label: string; items: string[] }[] = [
-  { label: "Machine Learning", items: ["Python", "PyTorch", "TensorFlow", "Scikit-learn"] },
-  { label: "Federated Learning", items: ["Flower", "FedAvg", "FedMedian", "Byzantine robustness"] },
+  { label: "Machine Learning", items: ["Python", "Scikit-learn", "PyTorch", "TensorFlow"] },
+  { label: "Deep Learning", items: ["CNNs", "Computer vision", "Federated learning", "Spiking neural networks"] },
+  { label: "Generative AI", items: ["LLM applications", "RAG", "AI agents", "n8n"] },
   { label: "Big Data", items: ["PySpark", "Kafka", "Hadoop", "HBase", "Docker"] },
-  { label: "AI & Automation", items: ["n8n", "OpenAI", "RAG", "AI Agents"] },
-  { label: "SAP Development", items: ["SAP ABAP Cloud", "SAP BTP", "CDS Views", "RAP", "OData V4"] },
-  { label: "Computational Neuroscience", items: ["Brian2", "SNN", "STDP", "R-STDP"] },
-  { label: "Visualization", items: ["Power BI", "Streamlit", "Plotly"] },
+  { label: "Data Analysis", items: ["pandas", "SQL", "Statistics", "Time series"] },
+  { label: "Visualisation", items: ["Power BI", "Tableau", "Streamlit", "Plotly"] },
 ];
 
 export type Project = {
@@ -203,119 +207,127 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    name: "Comparing Federated Aggregation Strategies: FedAvg vs. FedMedian",
+    name: "Master's Thesis: Fault Detection in Machines with Spiking Neural Networks",
+    tech: ["Python", "Brian2", "NumPy", "SciPy"],
+    tag: "Research in progress",
+    featured: true,
+    summary:
+      "Building a model that learns how a healthy machine vibrates and raises a real-time alarm when a fault starts to appear. Supervised by Prof. Dario Bruneo.",
+    highlights: [
+      "Building a spiking neural network that learns the normal vibration pattern of machine bearings.",
+      "The model raises an alarm in real time when the vibration pattern changes in a way that signals a fault.",
+      "Results will be added after the thesis defence.",
+    ],
+  },
+  {
+    name: "Federated Learning for Image Classification",
     tech: ["Python", "PyTorch", "Flower", "pandas", "Matplotlib"],
     tag: "Federated Learning",
     link: "https://github.com/bahatipatrick87/Comparing_Federated_aggregation_strategies",
     featured: true,
     summary:
-      "Simulated 8 edge clients training a residual CNN on non-IID CIFAR-10. FedAvg reached 82% test accuracy; under a Byzantine (corrupted-client) attack FedMedian held 64% while FedAvg collapsed to 10%.",
+      "Trained one image model across 8 simulated devices holding private data, reaching 82% test accuracy, and tested how two ways of combining their updates handle a corrupted device.",
     highlights: [
-      "Built an end-to-end federated learning pipeline simulating 8 edge clients with non-IID (Dirichlet-partitioned) CIFAR-10 data, training a ~2M-parameter residual CNN over 15 communication rounds.",
-      "Implemented and benchmarked FedAvg (weighted mean) and FedMedian (coordinate-wise median), isolating aggregation as the only experimental variable; FedAvg reached 82% test accuracy under clean conditions.",
-      "Designed a Byzantine-fault experiment (one corrupted client update): FedAvg collapsed to 10% accuracy while FedMedian held 64%, quantifying the robustness/accuracy trade-off between aggregation rules.",
-      "Automated metrics collection (per-round accuracy, loss, aggregation and training time, CPU usage) with a reusable pandas/Matplotlib reporting pipeline.",
+      "Trained a residual CNN on CIFAR-10 across 8 simulated clients holding private, non-identical data, reaching 82% test accuracy.",
+      "Compared standard averaging with a median-based method for combining the clients' updates.",
+      "With one corrupted client, the median-based method kept 64% accuracy while standard averaging fell to 10%.",
+      "Automated the collection of accuracy, loss, timing and CPU metrics with a reusable pandas and Matplotlib report.",
     ],
   },
   {
-    name: "Reward-Modulated Spiking Neural Network (R-STDP)",
-    tech: ["Brian2", "Python"],
-    tag: "Neuroscience",
-    featured: true,
-    summary:
-      "Conductance-based LIF network with STDP and reward-modulated plasticity, eligibility traces, and visualization of LTP/LTD weight dynamics.",
-    highlights: [
-      "Designed a conductance-based LIF neural network with excitatory and inhibitory synapse populations.",
-      "Implemented STDP and reward-modulated synaptic plasticity (R-STDP) with eligibility traces.",
-      "Simulated spike-timing-dependent learning dynamics and visualized LTP/LTD weight evolution.",
-      "Produced publication-quality figures of membrane voltage, firing rates, and synaptic conductance.",
-    ],
-  },
-  {
-    name: "Real-Time Credit Card Fraud Detection Pipeline",
-    tech: ["PySpark", "Kafka", "Hadoop (HDFS)", "Docker", "Streamlit", "Plotly"],
+    name: "Real-Time Credit Card Fraud Detection",
+    tech: ["PySpark", "Kafka", "Hadoop", "Docker", "Streamlit", "Plotly"],
     tag: "Big Data & ML",
     featured: true,
     summary:
-      "Lambda Architecture pipeline processing 280,000+ transactions with Spark Structured Streaming and Kafka, delivering fraud alerts with sub-2-second latency.",
+      "Streaming and batch pipeline that scores more than 280,000 transactions with under 2 seconds of latency and shows fraud alerts on a live dashboard.",
     highlights: [
-      "Architected a Lambda Architecture pipeline processing 280,000+ credit card transactions for both real-time monitoring and historical analytics.",
-      "Implemented a streaming layer with Spark Structured Streaming and Kafka, delivering fraud alerts and risk scores with sub-2-second latency.",
-      "Trained and tuned distributed models (Random Forest, Logistic Regression) on imbalanced data with Spark MLlib, improving recall on fraudulent transactions.",
-      "Delivered an interactive Streamlit and Plotly monitoring dashboard, containerized with Docker Compose.",
+      "Processed more than 280,000 transactions with Spark Structured Streaming and Kafka at under 2 seconds of latency, with batch analytics on Hadoop.",
+      "Trained Random Forest and Logistic Regression classifiers in Spark MLlib on imbalanced data, focusing on catching fraudulent transactions.",
+      "Built a live Streamlit and Plotly dashboard, packaged with Docker Compose.",
     ],
   },
   {
-    name: "Plant Disease Detection Using CNN",
+    name: "Plant Disease Detection",
     tech: ["TensorFlow", "Keras", "Python"],
     tag: "Deep Learning",
     featured: true,
-    summary:
-      "CNN trained on 70,000+ PlantVillage images across 38 classes, reaching ~91% test accuracy with data augmentation and batch normalization.",
+    summary: "CNN that classifies 38 plant diseases from more than 70,000 leaf images with about 91% test accuracy.",
     highlights: [
-      "Built a CNN-based model for multi-class plant disease classification.",
-      "Trained on the PlantVillage dataset: 70,000+ images across 38 disease classes.",
-      "Applied data augmentation, dropout, batch normalization, and early stopping.",
-      "Achieved ~91% test accuracy on held-out images.",
+      "Trained a CNN to classify 38 plant diseases from more than 70,000 images.",
+      "Reduced overfitting with data augmentation, dropout, batch normalisation and early stopping.",
+      "Reached about 91% accuracy on held-out test images.",
     ],
   },
   {
-    name: "Big Data Analytics — Apache HBase & FDA CAERS Dataset",
+    name: "AI Customer Support Assistant",
+    tech: ["n8n", "OpenAI", "Supabase", "Airtable", "Zendesk"],
+    tag: "Generative AI",
+    link: "https://github.com/bahatipatrick87/n8n-workflows",
+    featured: true,
+    summary:
+      "Support assistant that answers questions from a knowledge base, classifies tickets and hands complex cases to a human agent.",
+    highlights: [
+      "Built a support assistant that answers questions from a knowledge base using retrieval-augmented generation.",
+      "Classifies incoming tickets, logs them in Airtable and escalates complex cases to Zendesk.",
+    ],
+  },
+  {
+    name: "Big Data Analytics on FDA Adverse-Event Reports",
     tech: ["Hadoop", "HBase", "Docker", "Python"],
     tag: "Big Data",
     link: "https://github.com/bahatipatrick87/hbase_project_big_data",
     summary:
-      "Multi-node Hadoop/HBase cluster in Docker with a Python ETL pipeline loading 149,945 FDA adverse-event reports.",
+      "Multi-node Hadoop and HBase cluster in Docker with a Python pipeline that loaded 149,945 adverse-event reports.",
     highlights: [
-      "Deployed a multi-node Hadoop/HBase cluster (HDFS, YARN, ZooKeeper) with Docker to store and query real-world FDA adverse-event data.",
-      "Built a Python ETL pipeline converting 149,945 adverse-event reports (233,821 linked product records) into HBase-ready TSV files, bulk-loaded via MapReduce ImportTsv.",
-      "Designed a normalized HBase schema (namespaces, column families, versioning, compression) and implemented DDL, CRUD/DML, and cluster administration via the HBase Shell.",
+      "Set up a multi-node Hadoop and HBase cluster in Docker to store and query real FDA adverse-event data.",
+      "Wrote a Python ETL pipeline that loaded 149,945 reports and 233,821 product records.",
+      "Designed the database schema and handled queries and cluster administration through the HBase shell.",
     ],
   },
   {
-    name: "AI Customer Support Automation Platform",
-    tech: ["n8n", "OpenAI", "Supabase", "Airtable", "Zendesk"],
-    tag: "AI Automation",
-    link: "https://github.com/bahatipatrick87/n8n-workflows",
-    featured: true,
+    name: "Reward-Based Learning in a Spiking Neural Network",
+    tech: ["Brian2", "Python"],
+    tag: "Neuroscience",
     summary:
-      "RAG chatbot with semantic search and automated ticket classification, escalating to Zendesk with logging and analytics dashboards.",
+      "Spiking neural network in which connections strengthen or weaken based on the timing of activity and a reward signal.",
     highlights: [
-      "Designed an AI-powered support workflow with semantic search, automated ticket classification, and Zendesk escalation.",
-      "Built a Retrieval-Augmented Generation (RAG) chatbot on a Supabase Vector Store, with Airtable logging and HTML/CSS analytics dashboards.",
+      "Built a spiking neural network with excitatory and inhibitory neurons.",
+      "Implemented learning rules driven by the timing of neural activity and a reward signal.",
+      "Visualised how the network's connections changed during learning.",
     ],
   },
   {
-    name: "Multi-Agent Marketing Campaign Generator",
+    name: "Multi-Agent Marketing Content Generator",
     tech: ["n8n", "Google Gemini", "Google Docs"],
-    tag: "AI Automation",
+    tag: "Generative AI",
     link: "https://github.com/bahatipatrick87/n8n-workflows",
-    summary: "Multi-agent AI system for campaign planning, content generation, and quality review.",
+    summary: "Workflow in which separate AI agents plan a campaign, write the content and review its quality.",
     highlights: [
-      "Developed a multi-agent AI system with specialized agents for campaign planning, content generation, and quality review.",
-      "Automated brand strategy and editorial plan generation with consistent tone enforcement via Google Docs integration.",
+      "Built a workflow in which separate AI agents plan a campaign, write the content and review its quality.",
+      "Saves the final brand strategy and editorial plan to Google Docs automatically.",
     ],
   },
   {
-    name: "Eventligo — Event Discovery Platform",
+    name: "Eventligo: Event Discovery Platform",
     tech: ["React", "Node.js"],
-    tag: "Full-Stack Web",
+    tag: "Web Development",
     link: "https://github.com/bahatipatrick87/EventLingo-plateform",
-    summary: "Web platform for discovering, creating, and managing events.",
+    summary: "Web platform for discovering, creating and managing events.",
     highlights: [
-      "Co-designed and implemented a web platform for discovering, creating, and managing events in one interface.",
-      "Built backend and data-handling components for user registration, event workflows, and analytics-ready logging.",
-      "Used Git and iterative agile practices within a cross-functional team.",
+      "Co-designed and built a web platform for discovering, creating and managing events.",
+      "Built backend and data-handling parts for user registration, event workflows and activity logging.",
+      "Worked in a cross-functional team using Git and agile practices.",
     ],
   },
   {
-    name: "Real-Time Operational Monitoring Dashboard",
+    name: "Operational Monitoring Dashboard",
     tech: ["Python", "Power BI", "SQL"],
     tag: "Analytics",
-    summary: "Interactive real-time dashboard for operational KPI tracking.",
+    summary: "Interactive dashboard for tracking operational KPIs in near real time.",
     highlights: [
-      "Designed an interactive, real-time dashboard to support operational decision-making and KPI tracking.",
-      "Aggregated live operational data into clear visualizations for decision-makers.",
+      "Designed an interactive dashboard to support operational decisions and KPI tracking.",
+      "Combined live operational data into clear visuals for decision-makers.",
     ],
   },
   {
@@ -323,10 +335,10 @@ export const PROJECTS: Project[] = [
     tech: ["Python", "NumPy", "OpenCV", "Matplotlib"],
     tag: "Computer Vision",
     link: "https://github.com/bahatipatrick87/ImageProcessingManipulator",
-    summary: "Python application for image filtering, transformation, and feature extraction.",
+    summary: "Python application for image filtering, transformation and feature extraction.",
     highlights: [
-      "Developed a Python image processing application supporting filtering, transformation, and feature extraction.",
-      "Implemented frequency-domain transformations and structural manipulation algorithms.",
+      "Developed a Python application for image filtering, transformation and feature extraction.",
+      "Implemented frequency-domain transformations and image manipulation algorithms.",
     ],
   },
 ];
