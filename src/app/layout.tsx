@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
 import { SiteHeader } from "@/components/site-header";
 import { AppProviders } from "@/components/app-providers";
 import { getMetadataBase, getSiteUrl } from "@/lib/site";
@@ -129,6 +130,7 @@ export default function RootLayout({
             </footer>
           </div>
         </AppProviders>
+        <Analytics />
       </body>
     </html>
   );

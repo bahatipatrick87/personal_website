@@ -1,11 +1,14 @@
+import Link from "next/link";
 import type { Project } from "@/lib/profile";
-import { GitHubIcon } from "@/components/icons";
+import { caseStudySlugFor } from "@/lib/case-studies";
+import { ArrowRightIcon, GitHubIcon } from "@/components/icons";
 
 /**
  * Project card. `compact` (home page) shows the plain-language summary;
  * the full version (projects page) lists the detailed bullet points.
  */
 export function ProjectCard({ project, compact }: { project: Project; compact?: boolean }) {
+  const slug = caseStudySlugFor(project.name);
   return (
     <article className="card project-card">
       <div className="project-card-top">
@@ -40,11 +43,18 @@ export function ProjectCard({ project, compact }: { project: Project; compact?: 
             </span>
           ))}
         </div>
-        {project.link && (
-          <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-link">
-            <GitHubIcon size={14} /> Code
-          </a>
-        )}
+        <div style={{ display: "flex", gap: "16px", alignItems: "center" }}>
+          {slug && (
+            <Link href={`/projects/${slug}`} className="text-link">
+              Read the case study <ArrowRightIcon size={14} />
+            </Link>
+          )}
+          {project.link && (
+            <a href={project.link} target="_blank" rel="noopener noreferrer" className="text-link">
+              <GitHubIcon size={14} /> Code
+            </a>
+          )}
+        </div>
       </div>
     </article>
   );
