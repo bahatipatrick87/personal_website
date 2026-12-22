@@ -184,7 +184,7 @@ function HeroSection() {
               alt={`Photo of ${PROFILE.name}`}
               fill
               sizes="(max-width: 900px) 260px, 320px"
-              style={{ objectFit: "cover", objectPosition: "60% 40%" }}
+              style={{ objectFit: "cover", objectPosition: "50% 30%" }}
               priority
             />
           </div>

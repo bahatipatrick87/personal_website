@@ -12,7 +12,7 @@ export const PROFILE = {
   location: "Messina, Italy",
   nationality: "Rwandan",
   cvPath: "/Patrick-Bahati-CV.pdf",
-  photo: "/patrick-bahati.png",
+  photo: "/patrick-bahati.jpg",
 } as const;
 
 export type Experience = {
